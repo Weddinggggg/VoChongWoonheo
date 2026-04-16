@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding of The Century • Duy & Dũng</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root { 
+            --gold-gradient: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --midnight: #0a0e14;
+            --accent: #d4af37;
+        }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--midnight);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        .serif-title { font-family: 'Playfair Display', serif; }
+        .handwriting { font-family: 'Dancing Script', cursive; }
+
+        .bg-royal {
+            background-image: radial-gradient(circle at center, #1a2533 0%, #0a0e14 100%);
+            background-attachment: fixed;
+        }
+
+        /* Envelope System */
+        .envelope-wrapper {
+            perspective: 1500px;
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+            height: 300px;
+        }
+
+        .envelope {
+            width: 380px; height: 260px;
+            background: #1c252e;
+            position: relative;
+            border: 1px solid rgba(191, 149, 63, 0.2);
+            border-radius: 4px;
+            z-index: 10;
+            overflow: visible; 
+        }
+
+        .envelope-body {
+            position: absolute;
+            inset: 0;
+            background: #1c252e;
+            z-index: 20;
+            border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .flap {
+            position: absolute; top: 0; left: 0; width: 100%; height: 50%;
+            background: #252f3a;
+            clip-path: polygon(0 0, 50% 85%, 100% 0);
+            z-index: 40;
+            transform-origin: top;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(191, 149, 63, 0.1);
+        }
+
+        .letter {
+            position: absolute;
+            top: 10px; left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            width: 350px;
+            background: #fff;
+            color: #222;
+            padding: 40px 25px;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 15;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            opacity: 0;
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        .envelope.open .letter {
+            transform: translateX(-50%) scale(1.02) translateY(-110px); 
+            z-index: 100;
+            opacity: 1;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 55%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 75px; height: 75px;
+            background: radial-gradient(#8b0000, #5a0000);
+            border-radius: 50%;
+            z-index: 50;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #a52a2a;
+            transition: all 0.5s ease;
+        }
+
+        .wax-seal i { color: #d4af37; font-size: 24px; pointer-events: none; }
+        .envelope.open .wax-seal { opacity: 0; pointer-events: none; }
+
+        /* Typography & Decor - Giữ nguyên các thông số padding/margin của bạn */
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            padding: 30px 0;
+            margin: -30px 0;
+            overflow: visible;
+            line-height: 1.8;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(191, 149, 63, 0.1);
+            border-radius: 4px;
+        }
+
+        .photo-moment {
+            width: 100%; height: 180px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.1);
+            transition: 0.5s;
+        }
+        .photo-moment:hover { filter: grayscale(0%); transform: scale(1.05); }
+
+        .cd-unit { border-right: 1px solid rgba(212, 175, 55, 0.2); padding-right: 20px; }
+        .cd-unit:last-child { border: none; }
+
+        /* Custom Scrollbar cho Modal */
+        #wishes-list::-webkit-scrollbar { width: 3px; }
+        #wishes-list::-webkit-scrollbar-track { background: transparent; }
+        #wishes-list::-webkit-scrollbar-thumb { background: var(--accent); }
+    </style>
+</head>
+<body class="bg-royal">
+
+    <div class="min-h-screen flex items-center justify-center px-6 py-20 flex-col">
+        <div class="text-center mb-12">
+            <p class="tracking-[8px] text-[10px] text-[#d4af37] mb-6 uppercase">Save the date</p>
+            <h1 class="handwriting text-5xl md:text-7xl gold-text mb-10">
+                NGUYỄN PHẠM HOÀNG DUY<br>
+                <span class="handwriting text-5xl md:text-7xl lowercase text-white block my-">&</span>
+                TRẦN TRỌNG DŨNG
+</h1>
+            <p class="tracking-[3px] text-[13px] md:text-[15px] mb-8 uppercase" style="background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Trân trọng kính mời: <span style="font-family: 'Playfair Display', serif; font-size: 1.15em;">Vợ chồng Woon heo</span>
+            </p>
+        </div>
+
+        <div class="flex gap-6 mb-16">
+            <div class="cd-unit text-center">
+                <span id="days" class="text-4xl font-light block">00</span>
+                <span class="text-[9px] tracking-[2px] uppercase opacity-40">Ngày</span>
+            </div>
+            <div class="cd-unit text-center">
+                <span id="hours" class="text-4xl font-light block">00</span>
+                <span class="text-[9px] tracking-[2px] uppercase opacity-40">Giờ</span>
+            </div>
+            <div class="cd-unit text-center">
+                <span id="minutes" class="text-4xl font-light block">00</span>
+                <span class="text-[9px] tracking-[2px] uppercase opacity-40">Phút</span>
+            </div>
+            <div class="cd-unit text-center">
+                <span id="seconds" class="text-4xl font-light block">00</span>
+                <span class="text-[9px] tracking-[2px] uppercase opacity-40">Giây</span>
+            </div>
+        </div>
+
+        <div class="envelope-wrapper">
+            <div id="envelope" class="envelope">
+                <div class="flap"></div>
+                <div class="envelope-body"></div>
+                <div class="wax-seal" onclick="openEnvelope()">
+                    <i class="handwriting">D&D</i>
+                </div>
+                <div class="letter">
+                    <div class="border-[1px] border-[#d4af37] p-8 text-center h-full flex flex-col justify-center">
+                        <h2 class="serif-title text-2xl mb-4 text-[#1c252e]">Lời Mời Thành Hôn</h2>
+                        <div class="w-12 h-[1px] bg-[#d4af37] mx-auto mb-6"></div>
+                        <p class="text-sm leading-relaxed text-gray-600 mb-6">
+                            Sự hiện diện quý báu của quý quan khách chính là niềm vinh hạnh lớn lao đối với chúng tôi. Đây không chỉ là sự góp mặt đơn thuần, mà còn là nguồn động viên, khích lệ to lớn, góp phần làm cho buổi lễ thêm phần trang trọng, ấm áp và trọn vẹn ý nghĩa.
+                        </p>
+                        <p class="serif-title text-lg text-[#b38728]">24 . 04 . 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p id="click-hint" class="mt-20 text-[9px] tracking-[4px] opacity-30 uppercase animate-pulse">Chạm vào sáp ấn để mở thiệp</p>
+    </div>
+
+    <div id="more-info" class="max-w-6xl mx-auto px-6 py-24 hidden opacity-0 transition-all duration-1000">
+        <div class="grid md:grid-cols-3 gap-10">
+            <div class="glass-card p-6">
+                <h3 class="serif-title text-accent text-xl mb-8 tracking-widest">KHOẢNH KHẮC</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="./1.jpg" class="photo-moment" alt="1">
+                    <img src="./2.jpg" class="photo-moment" alt="2">
+                    <img src="./3.jpg" class="photo-moment" alt="3">
+                    <img src="./4.jpg" class="photo-moment" alt="4">
+                </div>
+            </div>
+
+            <div class="glass-card p-10 md:col-span-2">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="serif-title text-accent text-xl mb-8 tracking-widest">THÔNG TIN TIỆC CƯỚI</h3>
+                        <div class="space-y-8">
+                            <div>
+                                <p class="text-[10px] tracking-[3px] text-accent/50 mb-2 uppercase">Thời gian</p>
+                                <p class="text-lg serif-title">Thứ Sáu, 24.04.2026</p>
+                                <p class="text-sm opacity-60">Đón khách: 20:00 | Khai tiệc: 20:30</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] tracking-[3px] text-accent/50 mb-2 uppercase">Địa điểm</p>
+                                <p class="text-lg serif-title">Lễ Đường Hy Vọng</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col justify-end">
+                        <h3 class="serif-title text-accent text-xl mb-6 tracking-widest">GỬI LỜI CHÚC</h3>
+                        <textarea id="rsvp-note" class="bg-transparent border-b border-white/10 w-full py-4 focus:outline-none focus:border-accent transition-all font-light italic text-sm" placeholder="Viết vài dòng yêu thương..."></textarea>
+                        <button onclick="sendRSVP()" id="btn-send" class="mt-8 py-4 px-8 border border-accent/40 hover:bg-accent hover:text-midnight transition-all serif-title text-[11px] tracking-[3px] uppercase">Gửi đi tâm tình</button>
+                        <button onclick="showAllWishes()" class="mt-4 text-[9px] opacity-30 hover:opacity-100 tracking-[2px] uppercase">Xem bảng lời chúc</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="wishes-modal" class="fixed inset-0 bg-midnight/95 backdrop-blur-xl hidden items-center justify-center z-[200] p-6">
+        <div class="max-w-2xl w-full">
+            <div class="flex justify-between items-center mb-12">
+                <h3 class="serif-title text-2xl gold-text uppercase">Lời chúc từ bạn bè</h3>
+                <button onclick="closeModal()" class="text-4xl font-thin opacity-50">&times;</button>
+            </div>
+            <div id="wishes-list" class="space-y-8 max-h-[60vh] overflow-y-auto pr-4"></div>
+        </div>
+    </div>
+
+    <audio id="wedding-music" loop>
+        <source src="./Young-and-beautiful.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // --- CẤU HÌNH API LƯU TRỮ CHUNG ---
+        // Bạn dán link API tạo từ SheetDB.io vào đây để ai cũng xem được lời chúc của nhau.
+        const API_URL = "https://sheetdb.io/api/v1/d3b1xyu3titvk"; 
+
+        function openEnvelope() {
+            document.getElementById('envelope').classList.add('open');
+            document.getElementById('click-hint').classList.add('hidden');
+            document.getElementById('wedding-music').play().catch(e => console.log("Audio play deferred"));
+            
+            setTimeout(() => {
+                const info = document.getElementById('more-info');
+                info.classList.remove('hidden');
+                setTimeout(() => {
+                    info.classList.add('opacity-100');
+                    window.scrollBy({ top: 500, behavior: 'smooth' });
+                }, 100);
+            }, 1500);
+        }
+
+        function startCountdown() {
+            const target = new Date("2026-04-24T20:30:00").getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const diff = target - now;
+                if (diff < 0) return;
+                document.getElementById('days').innerText = Math.floor(diff / (1000*60*60*24)).toString().padStart(2, '0');
+                document.getElementById('hours').innerText = Math.floor((diff % (1000*60*60*24)) / (1000*60*60)).toString().padStart(2, '0');
+                document.getElementById('minutes').innerText = Math.floor((diff % (1000*60*60)) / (1000*60)).toString().padStart(2, '0');
+                document.getElementById('seconds').innerText = Math.floor((diff % (1000*60)) / 1000).toString().padStart(2, '0');
+            }, 1000);
+        }
+
+        // --- GỬI LỜI CHÚC LÊN MẠNG ---
+        async function sendRSVP() {
+            const note = document.getElementById('rsvp-note').value;
+            if (!note) return;
+
+            const btn = document.getElementById('btn-send');
+            const originalText = btn.innerText;
+            btn.innerText = "ĐANG GỬI...";
+            btn.disabled = true;
+
+            const data = {
+                data: [{
+                    text: note,
+                    time: new Date().toLocaleString('vi-VN')
+                }]
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    alert('Cảm ơn bạn đã gửi lời chúc yêu thương!');
+                    document.getElementById('rsvp-note').value = '';
+                } else {
+                    alert('Lỗi: Bạn cần cấu hình API URL trong mã nguồn để lưu lời chúc.');
+                }
+            } catch (err) {
+                alert('Không thể kết nối đến máy chủ lưu trữ.');
+            } finally {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        // --- TẢI TOÀN BỘ LỜI CHÚC TỪ MỌI NGƯỜI ---
+        async function showAllWishes() {
+            const list = document.getElementById('wishes-list');
+            document.getElementById('wishes-modal').classList.replace('hidden', 'flex');
+            
+            list.innerHTML = '<p class="opacity-50 text-center animate-pulse">Gửi lời mời đến các vì sao để nhận lời chúc...</p>';
+
+            try {
+                const response = await fetch(API_URL);
+                const wishes = await response.json();
+                
+                // Đảo ngược để lời chúc mới nhất ở trên
+                const html = wishes.reverse().map(w => `
+                    <div class="border-l-2 border-accent/20 pl-6 py-2 transition-all hover:border-accent">
+                        <p class="italic opacity-80 text-sm">"${w.text}"</p>
+                        <p class="text-[10px] text-accent mt-2 uppercase tracking-widest">${w.time}</p>
+                    </div>
+                `).join('');
+
+                list.innerHTML = html || '<p class="opacity-30">Chưa có lời chúc nào được lưu lại...</p>';
+            } catch (err) {
+                list.innerHTML = '<p class="text-red-400/50 text-xs">Hãy đảm bảo bạn đã dán API URL chính xác vào code.</p>';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('wishes-modal').classList.replace('flex', 'hidden');
+        }
+
+        window.onload = startCountdown;
+    </script>
+</body>
+</html>
